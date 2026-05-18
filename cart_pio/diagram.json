@@ -1,0 +1,72 @@
+{
+  "version": 1,
+  "author": "Anonymous maker",
+  "editor": "wokwi",
+  "parts": [
+    { "type": "board-esp32-devkit-c-v4", "id": "esp", "top": -76.8, "left": -81.56, "attrs": {} },
+    {
+      "type": "board-mfrc522",
+      "id": "rfid1",
+      "top": -175.45,
+      "left": 291.44,
+      "attrs": { "uid": "11 22 33 44" }
+    },
+    {
+      "type": "wokwi-lcd2004",
+      "id": "lcd1",
+      "top": 112,
+      "left": 101.6,
+      "attrs": { "pins": "i2c" }
+    },
+    {
+      "type": "wokwi-lcd2004",
+      "id": "lcd2",
+      "top": 112,
+      "left": 428.8,
+      "attrs": { "pins": "i2c", "i2cAddress": "0x26" }
+    },
+    {
+      "type": "wokwi-pushbutton-6mm",
+      "id": "btn1",
+      "top": 84.2,
+      "left": -192,
+      "attrs": { "color": "red", "xray": "1" }
+    },
+    {
+      "type": "wokwi-pushbutton-6mm",
+      "id": "btn2",
+      "top": 65,
+      "left": -249.6,
+      "attrs": { "color": "blue", "xray": "1" }
+    }
+  ],
+  "connections": [
+    [ "esp:TX", "$serialMonitor:RX", "", [] ],
+    [ "esp:RX", "$serialMonitor:TX", "", [] ],
+
+    [ "esp:GND.2", "rfid1:GND", "black", [ "h38.4", "v28.8" ] ],
+    [ "rfid1:SDA", "esp:5", "green", [ "h-57.6", "v105.6" ] ],
+    [ "rfid1:SCK", "esp:18", "green", [ "h-67.2", "v76.8" ] ],
+    [ "rfid1:MOSI", "esp:23", "green", [ "h-86.4", "v9.6" ] ],
+    [ "rfid1:MISO", "esp:19", "green", [ "h-48", "v76.8" ] ],
+    [ "esp:27", "rfid1:RST", "green", [ "h-38.25", "v-144", "h163.2", "v67.2" ] ],
+    [ "rfid1:3.3V", "esp:3V3", "green", [ "h-76.8", "v-86.4", "h-134.4" ] ],
+
+    [ "lcd1:GND", "esp:GND.3", "black", [ "h-57.6", "v-134.4" ] ],
+    [ "esp:5V", "lcd1:VCC", "red", [ "h-38.25", "v28.8" ] ],
+    [ "esp:21", "lcd1:SDA", "green", [ "h19.2", "v163.2" ] ],
+    [ "esp:22", "lcd1:SCL", "green", [ "h28.8", "v201.6" ] ],
+
+    [ "lcd2:GND", "esp:GND.3", "black", [ "h-57.6", "v-134.4" ] ],
+    [ "esp:5V", "lcd2:VCC", "red", [ "h-38.25", "v28.8" ] ],
+    [ "esp:21", "lcd2:SDA", "green", [ "h19.2", "v163.2" ] ],
+    [ "esp:22", "lcd2:SCL", "green", [ "h28.8", "v201.6" ] ],
+
+    [ "btn1:1.r", "esp:13", "green", [ "v0" ] ],
+    [ "btn1:2.r", "esp:GND.1", "black", [ "h58.4", "v-28.4" ] ],
+
+    [ "btn2:1.r", "esp:12", "green", [ "h87.05" ] ],
+    [ "btn2:2.r", "esp:GND.1", "black", [ "v-9.2", "h144.65" ] ]
+  ],
+  "dependencies": {}
+}
